@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
-
+import { useNavigate } from 'react-router-dom'
 const AddJob = ({jobs,setJobs}) => {
-    
+    const navigate=useNavigate()
     const[jobTitle,setJobTitle]=useState("")
     const [salary,setSalary]=useState("")
     const [companyName,setCompanyName]=useState("")
@@ -14,6 +14,7 @@ const AddJob = ({jobs,setJobs}) => {
         const job={jobTitle,companyName,location,salary,jobType,requirement,description}
         setJobs([...jobs,job])
         console.log(job)
+        navigate("/")
     }
     return (
     <div>
