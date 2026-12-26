@@ -1,15 +1,27 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-const Home = ({ jobs }) => {
+const Home = () => {
+  const [jobs, setJobs] = useState([]);
+  useEffect(()=>{
+    const fetchJobs=async ()=>{
+      try {
+        const response=await fetch("http://localhost:3000/api/jobs")
+        const data=await response.json()
+        setJobs(data)
+      }catch(error){
+        console.log("failed to fetch jobs")
+      }
+    }
+    fetchJobs();
+  },[])
   return (
     <div>
-      <h1>this is homepage</h1>
+      <h1>job prortal</h1>
       <Link to="/add-job">Add Job</Link>
       {jobs.length === 0 ? (
         <h2>No jobs found</h2>
       ) : (
-        jobs.map((job,index) => (
-          // jobTitle,,location,salary,jobType,requirement,description
+        jobs.map((job, index) => (
           <div key={index}>
             <h1>{job.jobTitle}</h1>
             <h1>{job.companyName}</h1>
